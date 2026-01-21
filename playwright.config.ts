@@ -31,45 +31,32 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
+    baseURL: 'http://localhost:8080',
 
     /* Collect trace for all tests to see detailed action timeline */
     trace: 'on', // บันทึก trace ทุกเทส เพื่อดูรายละเอียด
-    
+
     /* Record video for all tests */
     video: 'on', // บันทึกวิดีโอทุกเทส
-    
+
     /* Take screenshot on every action */
     screenshot: 'on', // ถ่ายภาพทุกเทส
-    
+
     /* Action timeout */
-    actionTimeout: 30000, // รอแต่ละ action ได้ 30 วินาที
-    
+    actionTimeout: 15000,
+
     /* Navigation timeout */
-    navigationTimeout: 60000, // รอการโหลดหน้าได้ 60 วินาที (เพิ่มขึ้น)
+    navigationTimeout: 30000,
   },
 
   /* Configure projects for major browsers */
   projects: [
-    // Setup project - รันด้วยตัวเองเท่านั้น
-    { 
-      name: 'setup', 
-      testMatch: /.*\.setup\.ts/
-    },
-    
     {
       name: 'Google Chrome',
-      use: { 
-        ...devices['Desktop Chrome'], 
+      use: {
+        ...devices['Desktop Chrome'],
         channel: 'chrome',
-        storageState: 'playwright/.auth/user.json', // ใช้ session ที่บันทึกไว้
-        launchOptions: {
-          slowMo: 5000, // ช้าลง 5 วินาที
-          headless: false,
-          devtools: false,
-        },
       },
-      // ไม่มี dependencies - ใช้ session ที่มีอยู่แล้ว
     },
   ],
 
